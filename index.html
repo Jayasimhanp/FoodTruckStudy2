@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study 2: Challenges to Your Success</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#052D84;
+    --navy-light:#1745A8;
+    --ink:#1A2744;
+    --body:#2C3E4A;
+    --bg:#F7F7F5;
+    --paper:#FFFFFF;
+    --gold-bright:#FED600;
+    --gold-muted:#C9920A;
+    --gold-tint:#FFF8D1;
+    --line:#E3DFCE;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--body);font-family:'Inter',sans-serif;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px 70px;}
+
+  header{background:var(--ink);color:#fff;padding:40px 24px 32px;margin-bottom:32px;}
+  header .inner{max-width:900px;margin:0 auto;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 12px;}
+  h1{font-size:clamp(26px,4vw,36px);font-weight:800;margin:0 0 10px;line-height:1.15;}
+  header p{max-width:640px;color:#C7CCD4;font-size:15.5px;line-height:1.55;margin:0;}
+  .badges{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+  .badge{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.18);padding:5px 10px;border-radius:999px;}
+
+  .intro{background:var(--gold-tint);border:1px solid #EBD98A;border-radius:12px;padding:18px 20px;font-size:14.5px;line-height:1.6;margin-bottom:14px;color:var(--ink);}
+  .intro ul{margin:10px 0 0; padding-left:20px;}
+  .intro li{margin-bottom:4px;}
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px 24px 22px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px -6px rgba(26,39,68,.15);
+  }
+  .card-head{display:flex; align-items:flex-start; gap:14px; margin-bottom:14px;}
+  .num-circle{
+    flex:0 0 auto;
+    width:34px;height:34px;border-radius:50%;
+    background:var(--navy); color:#fff;
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:15px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card-title{font-size:18px; font-weight:800; color:var(--ink); margin:0 0 4px;}
+  .card-prompt{font-size:14px; color:var(--body); line-height:1.5;}
+
+  textarea{
+    width:100%; min-height:110px;
+    border:1.4px solid var(--line); border-radius:10px;
+    padding:13px 14px; font-family:'Inter',sans-serif; font-size:14.5px;
+    color:var(--ink); background:var(--bg);
+    resize:vertical; outline:none;
+    margin-top:6px;
+  }
+  textarea:focus{border-color:var(--navy-light);}
+
+  .row-actions{display:flex; justify-content:space-between; align-items:center; margin-top:10px;}
+  .char-count{font-size:11.5px; color:#9a9484; font-family:'IBM Plex Mono',monospace;}
+  .reveal-btn{
+    background:none; border:1.3px solid var(--navy-light); color:var(--navy);
+    font-size:12.5px; font-weight:600; border-radius:7px;
+    padding:6px 12px; cursor:pointer; font-family:'Inter',sans-serif;
+  }
+  .reveal-btn:hover{background:var(--navy); color:#fff;}
+  .sample{
+    display:none; margin-top:12px;
+    background:var(--bg); border-left:3px solid var(--gold-muted);
+    border-radius:0 8px 8px 0; padding:12px 14px;
+    font-size:13.5px; line-height:1.6; color:var(--body);
+  }
+  .sample.open{display:block;}
+  .sample b{color:var(--ink);}
+
+  .actions{display:flex; gap:12px; margin-top:10px; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:15px; border-radius:10px; padding:14px 22px; cursor:pointer; border:none; font-family:'Inter',sans-serif;}
+  .btn-primary{background:var(--navy); color:#fff;}
+  .btn-primary:hover{background:var(--navy-light);}
+  .btn-ghost{background:var(--paper); color:var(--ink); border:1.4px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--navy);}
+  .arrow-circle{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .footnote{font-size:12px; color:#8a8578; margin-top:14px; line-height:1.6;}
+  .progress-note{font-size:12.5px; color:var(--gold-muted); font-weight:600; margin-bottom:22px; font-family:'IBM Plex Mono',monospace;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <p class="eyebrow">Module 1 &middot; Case Study Assessment 2</p>
+    <h1>Challenges to Your Success</h1>
+    <p>Type your own answer for each challenge below, then reveal the sample answer to compare. Download a PDF of everything &mdash; your responses and the sample answers together &mdash; to keep or submit.</p>
+    <div class="badges">
+      <span class="badge">Not graded &middot; self-guided</span>
+      <span class="badge">Type your own responses</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="intro">
+    When you start your food truck, you will face many challenges, including:
+    <ul>
+      <li>What your competition is doing.</li>
+      <li>Your lack of knowledge.</li>
+      <li>Local laws and regulations.</li>
+      <li>Your team's skill level.</li>
+      <li>Cash flow.</li>
+      <li>What happens if there is a natural disaster?</li>
+    </ul>
+  </div>
+
+  <div class="progress-note" id="progressNote">0 of 6 answered</div>
+
+  <div id="challengeList"></div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="downloadBtn">Download my responses as PDF <span class="arrow-circle">&darr;</span></button>
+    <button class="btn btn-ghost" id="clearBtn">Clear all answers</button>
+  </div>
+  <p class="footnote">The downloaded PDF includes everything you typed here, plus the sample answer for every challenge, so you have one complete document to review, save, or submit &mdash; whether or not you opened "See sample answer" on screen. This activity is not graded and nothing you enter here is submitted automatically.</p>
+
+</div>
+
+<script>
+const challenges = [
+  {
+    id:"competition",
+    title:"Competition",
+    prompt:"What is my biggest advantage? List the steps you'll take to understand your competition.",
+    sample:"You will not be working in a bubble when you start your business. You need to know what's going on in your market - knowing who's selling what and where will help you position yourself in your market. Before you start, visit as many food truck events in your area as you can. Ask yourself: what is my biggest asset or advantage? How am I unique? What is my value proposition? What trends may benefit me?"
+  },
+  {
+    id:"knowledge",
+    title:"Knowledge",
+    prompt:"What do I not yet know? List the steps you'll take to close those gaps.",
+    sample:"You need to know more than just how to cook. You need to know what you don't know about running your business, and develop the knowledge you need to be successful. You need to be able to focus on leading your team and profitably serving your customers."
+  },
+  {
+    id:"laws",
+    title:"Laws and regulations",
+    prompt:"What can I do to stay compliant? List the steps you'll take.",
+    sample:"Awareness of local laws and always complying pays off. Knowing the rules and regulations of the municipalities you serve will save you headaches and money in the long run. Tickets and towing costs will cut into your profits. Ask yourself: what can I do to comply with local laws?"
+  },
+  {
+    id:"team",
+    title:"Team skill level",
+    prompt:"How will I train my staff? List the steps you'll take.",
+    sample:"The money and time you spend training your staff now will continue to help you maximize profits. Your team needs to know your product and must be comfortable producing and serving your items to help you run a successful business. Hire for attitude, train for aptitude - it's easier to train nice people than to train people to be nice."
+  },
+  {
+    id:"cashflow",
+    title:"Cash flow",
+    prompt:"How will I protect my money? List the steps you'll take.",
+    sample:"You need to understand cash flow, inventory control, and cash management. You must ensure you have the money you need to pay your bills when you need it. Spending too much on inventory and labor before you produce the sales to support those costs will cause cash flow issues - don't spend money you don't have. Control your inventory by effectively forecasting your sales."
+  },
+  {
+    id:"disaster",
+    title:"Natural disaster and contingency planning",
+    prompt:"How can I prepare for an emergency? List the steps you'll take.",
+    sample:"When you start to run your business, you will soon realize that if it's not one thing, it's two others. You must have contingency plans in place. What will you do if a natural disaster destroys your commissary or parking area? What happens if team members don't show up or quit? What if your truck breaks down - do you have spare parts? Ask yourself: how can I prepare for an emergency? Knowing what you'll do when things go wrong will help you make things right quickly."
+  }
+];
+
+let responses = {};
+
+function updateProgress(){
+  const answered = challenges.filter(c => (responses[c.id]||"").trim().length > 0).length;
+  document.getElementById("progressNote").textContent = `${answered} of ${challenges.length} answered`;
+}
+
+function build(){
+  const container = document.getElementById("challengeList");
+  challenges.forEach((c, i)=>{
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="num-circle">${i+1}</div>
+        <div>
+          <div class="card-title">${c.title}</div>
+          <div class="card-prompt">${c.prompt}</div>
+        </div>
+      </div>
+      <textarea id="input-${c.id}" placeholder="Type your answer here..."></textarea>
+      <div class="row-actions">
+        <span class="char-count" id="count-${c.id}">0 characters</span>
+        <button class="reveal-btn" data-target="sample-${c.id}">See sample answer</button>
+      </div>
+      <div class="sample" id="sample-${c.id}"><b>Sample answer:</b> ${c.sample}</div>
+    `;
+    container.appendChild(card);
+  });
+
+  container.querySelectorAll(".reveal-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const el = document.getElementById(btn.dataset.target);
+      el.classList.toggle("open");
+      btn.textContent = el.classList.contains("open") ? "Hide sample answer" : "See sample answer";
+    });
+  });
+
+  challenges.forEach(c=>{
+    const ta = document.getElementById(`input-${c.id}`);
+    ta.addEventListener("input", ()=>{
+      responses[c.id] = ta.value;
+      document.getElementById(`count-${c.id}`).textContent = `${ta.value.length} characters`;
+      updateProgress();
+    });
+  });
+}
+
+document.getElementById("clearBtn").addEventListener("click", ()=>{
+  challenges.forEach(c=>{
+    document.getElementById(`input-${c.id}`).value = "";
+    document.getElementById(`count-${c.id}`).textContent = "0 characters";
+    responses[c.id] = "";
+  });
+  updateProgress();
+});
+
+build();
+updateProgress();
+
+// ---------- PDF export ----------
+document.getElementById("downloadBtn").addEventListener("click", ()=>{
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "pt", format: "letter" });
+  const pageW = doc.internal.pageSize.getWidth();
+  const pageH = doc.internal.pageSize.getHeight();
+  const margin = 54;
+  const contentW = pageW - margin*2;
+  let y = margin;
+
+  function newPageIfNeeded(need){
+    if(y + need > pageH - margin){ doc.addPage(); y = margin; }
+  }
+  function heading(text, size=17){
+    newPageIfNeeded(size+14);
+    doc.setFont("helvetica","bold"); doc.setFontSize(size); doc.setTextColor(5,45,132);
+    doc.text(text, margin, y); y += size + 10;
+  }
+  function subheading(text){
+    newPageIfNeeded(20);
+    doc.setFont("helvetica","bold"); doc.setFontSize(12.5); doc.setTextColor(26,39,68);
+    doc.text(text, margin, y); y += 17;
+  }
+  function body(text, opts={}){
+    doc.setFont("helvetica", opts.bold ? "bold" : "normal");
+    doc.setFontSize(opts.size || 10);
+    doc.setTextColor(...(opts.color || [44,62,74]));
+    const lines = doc.splitTextToSize(text, contentW);
+    lines.forEach(line=>{
+      newPageIfNeeded(14);
+      doc.text(line, margin, y);
+      y += 13.5;
+    });
+    y += opts.gap !== undefined ? opts.gap : 6;
+  }
+  function divider(){
+    newPageIfNeeded(16);
+    doc.setDrawColor(220,220,215);
+    doc.line(margin, y, pageW-margin, y);
+    y += 16;
+  }
+
+  heading("Case Study 2: Challenges to Your Success", 17);
+  doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(120,120,120);
+  doc.text("Generated " + new Date().toLocaleDateString("en-US", {year:"numeric",month:"long",day:"numeric"}), margin, y);
+  y += 24;
+
+  challenges.forEach((c, i)=>{
+    newPageIfNeeded(40);
+    subheading(`${i+1}. ${c.title}`);
+    body(c.prompt, {size:10, color:[100,100,100], gap:6});
+    const answer = (responses[c.id]||"").trim();
+    body("Your answer:", {bold:true, size:10.5, color:[5,45,132], gap:2});
+    body(answer.length > 0 ? answer : "(no answer entered)", {size:10.5, color:[26,39,68], gap:8});
+    body("Sample answer:", {bold:true, size:10, color:[201,146,10], gap:2});
+    body(c.sample, {size:9.5, color:[80,80,80], gap:10});
+    divider();
+  });
+
+  doc.setFont("helvetica","italic"); doc.setFontSize(8.5); doc.setTextColor(140,140,140);
+  newPageIfNeeded(20);
+  doc.text("This worksheet is for planning only. It is not graded and was not submitted automatically.", margin, y);
+
+  doc.save("food-truck-challenges-worksheet.pdf");
+});
+</script>
+
+</body>
+</html>
